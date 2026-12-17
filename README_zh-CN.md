@@ -203,3 +203,22 @@ python BRPA.py
 [主代码](BRPA.py) · [中文原理](docs/METHOD_zh-CN.md) · [English README](README.md) · [GitHub 上传说明](docs/GITHUB_PUBLISH_zh-CN.md)
 
 </div>
+
+
+## 数据集获取
+
+项目数据集可通过以下外部页面获取：
+
+- [数据集下载（CSDN）](https://download.csdn.net/download/FL1623863129/89648907)
+
+请遵循数据提供方页面所列的获取条件与使用条款。
+
+## Android 工程部署应用
+
+[下载 BRPA 工程版 v1.1.0 安装包](https://github.com/xieweihao1/BRPA-Attention/releases/download/android-v1.1.0/BRPA-Engineering.apk) · [版本发布说明](https://github.com/xieweihao1/BRPA-Attention/releases/tag/android-v1.1.0)
+
+BRPA 工程版支持离线检测、前后摄像头实时检测、图片检测、视频取帧、巡检日志查询、当前检测帧保存，以及本地 CSV / JSON / ZIP 导出。界面支持中文、英语、阿拉伯语，阿拉伯语启用 RTL 布局。
+
+安装要求：**Android 7.0 及以上、arm64-v8a**。实时检测需允许相机权限。填写任务/设备编号后，进入“实时检测”，点击“开始检测”；点击“保存当前帧”可将结果加入巡检日志。进入后台会自动停止检测并释放相机。
+
+安装包使用开发签名，供本地工程部署与演示使用。SHA-256：`468420b002ea433e1c77dcb7476ebc58a0007c5b71ff21698a6effc98830314a`。
