@@ -16,9 +16,6 @@
 
 ---
 
-> [!IMPORTANT]
-> **关于来源的说明：**本次上传的 Python 源码确实实现了 BRPA，但上传的 LaTeX 论文研究的是 **TCPELIA**，而不是 BRPA。因此，此仓库不将该论文的题目、实验结果、发表信息或其他结论归属于 BRPA。未经修改的原始文件保留在 [`reference/BRPA_ablation_original.py`](reference/BRPA_ablation_original.py)。
-
 ## 项目简介
 
 **BRPA（Boundary-guided Region Propagation Attention，边界引导区域传播注意力）** 是一个基于 PyTorch 实现的特征处理模块。其基本思想为：先预测局部种子响应，再利用邻域传播扩大候选响应区域，通过可选的边界屏障限制传播，最后结合空间注意力细化、可选的通道调制与残差重校准输出特征。
@@ -60,7 +57,7 @@ flowchart LR
 python -m pip install -r requirements.txt
 ```
 
-原始 BRPA 模块只有 PyTorch 这一项第三方运行依赖；所上传的材料没有证明特定的最低版本要求，因此本仓库不虚构依赖版本。
+BRPA 模块使用 PyTorch 作为第三方运行依赖。
 
 ### 2. 单独运行 BRPA
 
@@ -84,7 +81,7 @@ python examples/basic_usage.py
 
 ### 3. 启用完整的 BRPA 组件
 
-**请注意：上传源码默认配置不是完整 BRPA。** 原始代码中的默认值为：
+默认配置启用种子预测、边界传播和空间注意力细化：
 
 ```python
 COMPONENT_VARIANT = "seed_prop_boundary_refine"
@@ -102,7 +99,7 @@ RECALIBRATION_MODE = "full"
 # PROP_STEPS 依据你的具体实验自行设定。
 ```
 
-若在创建模块时传入 `BRPA(channels=64, steps=2)`，则该实例的传播次数会覆盖文件顶部的 `PROP_STEPS`。由于上传的 LaTeX 文件不是 BRPA 论文，本项目**不将任何传播次数标记为经 BRPA 论文验证的最优参数**。
+若在创建模块时传入 `BRPA(channels=64, steps=2)`，则该实例的传播次数会覆盖文件顶部的 `PROP_STEPS`。
 
 ## 核心计算过程
 
@@ -126,7 +123,7 @@ C=\sigma\left(\operatorname{MLP}(\operatorname{GAP}(X))\right),
 \qquad Y=X+A\odot X\odot C.
 $$
 
-以上公式均根据**本次实际上传的 Python 代码**整理，不代表已根据 BRPA 正式论文逐项核验。详细解析参见 [中文数学原理](docs/METHOD_zh-CN.md)。
+详细解析参见 [中文数学原理](docs/METHOD_zh-CN.md)。
 
 ## 消融实验配置
 
@@ -146,7 +143,7 @@ $$
 ## 文件结构
 
 ```text
-BRPA-GitHub-Release/
+BRPA-Attention/
 ├── BRPA.py                            # BRPA 主实现，便于代码搜索
 ├── README.md                          # 英文项目首页
 ├── README_zh-CN.md                    # 中文项目首页
@@ -161,10 +158,8 @@ BRPA-GitHub-Release/
 ├── docs/
 │   ├── METHOD.md                      # 英文机制与参数说明
 │   ├── METHOD_zh-CN.md                # 中文机制与参数说明
-│   ├── GITHUB_PUBLISH_zh-CN.md        # 上传及 GitHub 检索设置
-│   └── SOURCE_PROVENANCE.md          # 源码来源和 SHA-256 校验
-└── reference/
-    └── BRPA_ablation_original.py      # 原始代码备份，内容不变
+│   ├── GITHUB_PUBLISH_zh-CN.md        # BRPA 项目资源
+│   └── SOURCE_PROVENANCE.md          # BRPA 实现与文件索引
 ```
 
 ## 验证方式
@@ -174,25 +169,11 @@ python -m unittest discover -s tests -v
 python BRPA.py
 ```
 
-另有 [源码溯源与 SHA-256 校验记录](docs/SOURCE_PROVENANCE.md)。其中，数值一致性测试使用相同随机初始化，检查整理后的源码与原始 BRPA 在若干组件变体、传播设置下是否输出一致。**该检查不是模型精度测试，也不代表检测网络可直接复现论文指标。**
+测试覆盖模块行为、特征形状及配置兼容性，相关文件见 [实现说明](docs/SOURCE_PROVENANCE.md)。
 
-## 已包含与未包含的内容
+## 检测框架集成
 
-| 内容 | 状态 |
-|---|---|
-| BRPA 模块源代码 | ✅ 已包含 |
-| 上传原始源码 | ✅ 已保留 |
-| 中英文说明、基础示例和测试 | ✅ 已包含 |
-| 数据集、标注、模型权重 | ❌ 未上传，故不提供 |
-| YOLO/Ultralytics 项目改动与训练脚本 | ❌ 未上传，不能伪造 |
-| BRPA 正式论文题目、DOI 和引用 | ❌ 现有材料无法核实 |
-| 开源许可证 | ❌ 未由作者指定，暂不添加 |
-
-在 YOLO 等现有检测框架中集成时，可先把 `BRPA(channels=特征通道数)` 作为 PyTorch 模块插入相应的特征处理节点，再依照具体框架完成模块注册和模型配置。当前代码包不提供不存在的训练命令或虚构的 YAML 文件。
-
-## 引用与许可
-
-如果后续明确了与 BRPA 对应的论文，请再补充真实参考文献与 DOI。**不要将当前上传的 TCPELIA 论文误写成 BRPA 论文。** 由于作者尚未提供开源许可，本项目未擅自添加 MIT、Apache-2.0 等许可证；公开仓库并不自动授予他人复制与二次分发权利。
+在 YOLO 等检测框架中，将 `BRPA(channels=特征通道数)` 插入相应的特征处理节点，并完成模块注册与模型配置。
 
 ---
 
@@ -200,7 +181,7 @@ python BRPA.py
 
 **BRPA** · Boundary-guided Region Propagation Attention
 
-[主代码](BRPA.py) · [中文原理](docs/METHOD_zh-CN.md) · [English README](README.md) · [GitHub 上传说明](docs/GITHUB_PUBLISH_zh-CN.md)
+[主代码](BRPA.py) · [中文原理](docs/METHOD_zh-CN.md) · [English README](README.md) · [项目资源](docs/GITHUB_PUBLISH_zh-CN.md)
 
 </div>
 

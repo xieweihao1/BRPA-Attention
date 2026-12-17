@@ -16,9 +16,6 @@
 
 ---
 
-> [!IMPORTANT]
-> **Source fidelity.** The provided Python file implements BRPA and ablation settings. The supplied LaTeX manuscript describes **TCPELIA**, a different module. Therefore, this repository **does not** attribute that manuscript's paper title, numerical results, or publication information to BRPA. The exact uploaded Python code is preserved at [`BRPA.py`](BRPA.py).
-
 ## Overview
 
 **BRPA (Boundary-guided Region Propagation Attention)** is a PyTorch attention module that starts from an estimated seed map and iteratively extends spatial responses under an optional boundary barrier. The resulting attention map can be refined and used with an optional channel modulation branch to recalibrate the input feature map.
@@ -60,7 +57,7 @@ Use an environment with a working PyTorch installation:
 python -m pip install -r requirements.txt
 ```
 
-The only runtime Python dependency in the uploaded BRPA implementation is **PyTorch**. No specific minimum version has been established by the supplied files.
+The BRPA module uses **PyTorch**.
 
 ### 2. Run a standalone forward pass
 
@@ -83,10 +80,10 @@ python examples/basic_usage.py
 
 ### 3. Select the complete component configuration
 
-**The supplied Python file defaults to an ablation**, not to the complete configuration:
+The default configuration enables seed prediction, boundary-guided propagation and spatial refinement:
 
 ```python
-# BRPA.py — settings in the uploaded file
+# BRPA.py — default settings
 COMPONENT_VARIANT = "seed_prop_boundary_refine"
 PROP_STEPS = 4
 ENABLE_CHANNEL = False
@@ -102,12 +99,12 @@ RECALIBRATION_MODE = "full"
 # Set PROP_STEPS to the depth required by your experiment.
 ```
 
-`BRPA(channels=64, steps=2)` explicitly overrides `PROP_STEPS` for that instance. **No particular propagation depth or measured score is presented here as the paper-validated BRPA configuration**, because the supplied manuscript is about TCPELIA.
+`BRPA(channels=64, steps=2)` explicitly overrides `PROP_STEPS` for that instance.
 
 ## Project layout
 
 ```text
-BRPA-GitHub-Release/
+BRPA-Attention/
 ├── BRPA.py                            # Searchable, documented BRPA implementation
 ├── README.md                          # English documentation (this page)
 ├── README_zh-CN.md                    # 中文说明
@@ -118,17 +115,15 @@ BRPA-GitHub-Release/
 │   └── integration_example.py         # Minimal feature-block integration
 ├── tests/
 │   ├── test_brpa.py                   # Behavior and shape checks
-│   └── test_source_compatibility.py   # Compare against the uploaded source
+│   └── test_source_compatibility.py   # Implementation compatibility checks
 ├── docs/
 │   ├── METHOD.md                      # Implementation-based method description
 │   ├── METHOD_zh-CN.md                # 中文数学原理与参数说明
-│   ├── GITHUB_PUBLISH_zh-CN.md        # Publishing / search discoverability
-│   └── SOURCE_PROVENANCE.md          # Supplied-source audit and hash
-└── reference/
-    └── BRPA_ablation_original.py      # Byte-for-byte copy of uploaded BRPA code
+│   ├── GITHUB_PUBLISH_zh-CN.md        # BRPA project resources
+│   └── SOURCE_PROVENANCE.md          # BRPA implementation and file index
 ```
 
-## Tests and source provenance
+## Tests
 
 Run:
 
@@ -137,7 +132,7 @@ python -m unittest discover -s tests -v
 python BRPA.py
 ```
 
-See [source provenance and SHA-256](docs/SOURCE_PROVENANCE.md). The compatibility tests compare numerical outputs from `BRPA.py` to the **uploaded original code** under matched initialization, for a selection of component and propagation options. They cannot establish the accuracy, training reproducibility, or completeness of an external detection system.
+The tests cover module behavior, feature shapes and configuration compatibility. See [implementation notes](docs/SOURCE_PROVENANCE.md).
 
 
 ## Citation and license
@@ -149,7 +144,7 @@ This project is licensed under the MIT License.
 
 **BRPA** · Boundary-guided Region Propagation Attention
 
-[Source code](BRPA.py) · [Method](docs/METHOD.md) · [中文版](README_zh-CN.md) · [Publishing guide](docs/GITHUB_PUBLISH_zh-CN.md)
+[Source code](BRPA.py) · [Method](docs/METHOD.md) · [中文版](README_zh-CN.md) · [Project resources](docs/GITHUB_PUBLISH_zh-CN.md)
 
 </div>
 
