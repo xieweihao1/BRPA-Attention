@@ -1,6 +1,6 @@
 # BRPA: implementation notes (English)
 
-This document describes **only what is implemented in the supplied BRPA Python file**. The separately supplied manuscript is about TCPELIA, so it is not a verified BRPA method reference.
+This document explains the BRPA module architecture, propagation equations and configuration options.
 
 ## 1. Inputs and branch shapes
 
@@ -35,7 +35,7 @@ $$
 
 `P` can be max-pooling (`3×3` or `5×5`), average-pooling (`3×3`), or a learnable `3×3` single-channel convolution with candidate clamping. For `conv3`, the candidate is `max(S_t, conv3(S_t))`. All modes apply `ReLU` to the increment, so propagation does not decrease the current map through a negative increment.
 
-**Boundary semantics:** The boundary map is learned end-to-end. The code does **not** implement a separate pixel-level boundary-label supervision loss. Calling `B` a predicted propagation barrier is supported; describing it as supervised ground-truth edge detection is not supported by the uploaded code.
+**Boundary semantics:** The boundary map is learned end-to-end. The code does **not** implement a separate pixel-level boundary-label supervision loss. `B` acts as a predicted propagation barrier.
 
 ## 3. Spatial attention and feature output
 
@@ -58,15 +58,14 @@ Here `*` denotes broadcast elementwise multiplication. A `full` **component vari
 
 ## 4. Practical details and caveats
 
-1. **Source default:** `COMPONENT_VARIANT="seed_prop_boundary_refine"` and `PROP_STEPS=4` in the supplied source. Therefore the uploaded default does not enable the channel branch.
+1. **Source default:** `COMPONENT_VARIANT="seed_prop_boundary_refine"` and `PROP_STEPS=4` in `BRPA.py`; the default configuration does not enable the channel branch.
 2. **Constructor override:** `BRPA(channels, steps=N)` uses `N` instead of the global propagation depth.
 3. **Initialization of learnable rate:** `sigmoid(0.5)` is approximately `0.622459`; this is an initial value, not the value after training.
 4. **Hard barrier:** The threshold comparison is not differentiable with respect to the boundary values; it is intended as an ablation control.
 5. **Tag warning:** The original `get_brpa_ablation_tag()` uses the global `PROP_STEPS` and an `ENABLE_CHANNEL` switch, not necessarily the instantiated module's effective settings. A checkpoint must record actual model parameters/settings separately.
-6. **Numerical equivalence:** `tests/test_source_compatibility.py` checks several representative configurations against the archived original implementation. No source-provided training logs or BRPA publication metrics are present.
+6. **Numerical equivalence:** `tests/test_source_compatibility.py` checks several representative configurations against the archived original implementation.
 
 ## 5. Searchable identifiers
 
 - Public entry point: [`BRPA.py`](../BRPA.py), class `BRPA`.
 - Relevant terms: `Boundary-guided Region Propagation Attention`, `boundary-guided attention`, `region propagation`, `seed attention`, `boundary barrier`, `PyTorch attention module`.
-- Original archival entry: [`reference/BRPA_ablation_original.py`](../reference/BRPA_ablation_original.py).

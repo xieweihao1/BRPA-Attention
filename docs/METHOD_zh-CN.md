@@ -1,6 +1,6 @@
 # BRPA 模块原理与源码说明
 
-本文档严格对应本次上传的 **BRPA Python 源码**。另外上传的 LaTeX 文件属于 TCPELIA 研究，因此不能将该论文中的论证与结果直接作为 BRPA 的依据。
+本文档介绍 BRPA 的分支结构、传播公式、重校准方式及配置参数。
 
 ## 1. 输入特征与分支构成
 
@@ -49,7 +49,7 @@ $$
 | `shifted` | $1-\operatorname{Roll}(B)$ | 将边界图循环平移，用于屏障空间对应关系消融 |
 | `power` | $(1-B)^\gamma$ | 调整屏障抑制强度 |
 
-以上变量和具体模式与源代码一致。没有对应实验结果的设置仅说明实现方式，不宣称其具备性能提升。
+以上模式通过 `BARRIER_MODE` 选择。
 
 ## 3. 空间细化与重校准
 
@@ -72,15 +72,13 @@ $$
 
 ## 4. 使用与实验记录注意事项
 
-- 上传版本的默认参数为 `COMPONENT_VARIANT="seed_prop_boundary_refine"`、`PROP_STEPS=4`，并**未**启用通道分支；本仓库刻意保持这一默认行为。
+- `BRPA.py` 中的默认参数为 `COMPONENT_VARIANT="seed_prop_boundary_refine"`、`PROP_STEPS=4`，并**未**启用通道分支。
 - 使用 `BRPA(channels=64, steps=2)` 将当前实例的迭代次数设为 2；不会修改其他实例或源代码顶层常量。
 - `hard` 屏障采用阈值比较，对边界预测的该门控运算不可微，不应将其描述为与软屏障完全等价的训练机制。
 - `get_brpa_ablation_tag()` 源码中使用全局设置拼接名字。当模块实例显式修改 `steps`，或者选择 `full` 组件但 `ENABLE_CHANNEL=False` 时，标签可能无法体现真实设置。建议同时记录 `print(model)`、参数配置与 `model.get_effective_p()`。
-- 已有代码可以计算正向输出与反向梯度，但不包含数据集、YOLO 检测器改动、真实训练日志或模型权重。因此项目未提供未经核实的精度、实时性能或通用性结论。
 
 ## 5. 相关文件
 
 - [BRPA 主源码](../BRPA.py) —— 注释清晰的可检索版本。
-- [原始上传源码](../reference/BRPA_ablation_original.py) —— 字节级原样保存。
 - [中英文项目首页](../README_zh-CN.md) —— 安装、调用、消融与文件结构。
-- [GitHub 发布说明](GITHUB_PUBLISH_zh-CN.md) —— 新建仓库、设置主题标签、可被搜索。
+- [项目资源](GITHUB_PUBLISH_zh-CN.md) —— 数据集与 Android 应用下载。

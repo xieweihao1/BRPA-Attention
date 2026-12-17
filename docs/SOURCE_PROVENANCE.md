@@ -1,27 +1,29 @@
-# Source provenance / 源码来源说明
+# BRPA implementation / BRPA 实现说明
 
-## Materials actually supplied / 本次实际上传材料
+## Module / 模块
 
-| Supplied filename | Inspected content | Appropriate use |
-|---|---|---|
-| `BRPA(20261026-014953).py` | Standalone `BRPA(nn.Module)` with settings for component, propagation, barrier, and recalibration ablations | Primary authority for the code in this repository |
-| `manuscript(6).tex` | Paper entitled *Prediction-Error-Driven Iterative Evidence Selection With Lateral Competition for Insulator Shackle Corrosion Detection* and describing **TCPELIA / TCPELIA-Net** | Useful research-domain context **only**; **not a verified BRPA paper** |
+[`BRPA.py`](../BRPA.py) defines the `BRPA` PyTorch module with seed prediction, boundary-guided region propagation, spatial refinement and optional channel modulation.
 
-## Original source conservation / 原代码完整性
+`BRPA.py` 提供种子预测、边界引导区域传播、空间细化与可选的通道调制，通过配置变量选择组件组合与传播方式。
 
-The archive [`reference/BRPA_ablation_original.py`](../reference/BRPA_ablation_original.py) is an unchanged, byte-for-byte copy of the uploaded Python file.
+## Configuration / 配置
 
-`SHA-256`: `7c4444072cc3c08797777c6d168add8d8c44457e44853c195542d993d7e8d014`
+- `COMPONENT_VARIANT`: component combination / 组件组合。
+- `PROP_STEPS`: propagation iterations / 传播次数。
+- `PROP_OPERATOR`: neighborhood operator / 邻域传播算子。
+- `PROP_RATE_MODE`: learnable or fixed propagation rate / 可学习或固定传播率。
+- `BARRIER_MODE`: boundary gate / 边界门控。
+- `RECALIBRATION_MODE`: output recalibration / 输出重校准。
 
-The public [`BRPA.py`](../BRPA.py) is a readability-focused edition: it adds English/Chinese comments, more complete class/method docstrings, clearer sectioning and removes an unused `math` import. It **retains the original default configuration, public entry points, control flow, calculations, layers, and parameter names**. No new research mechanism is inserted.
+The constructor argument `steps` overrides `PROP_STEPS` for the current instance. `COMPONENT_VARIANT="full"` enables all branches.
 
-`tests/test_source_compatibility.py` compares module weights and outputs against the original under identical random seeds for six representative configurations. This provides a narrow implementation-level equivalence check; it does not demonstrate paper-level experimental reproducibility.
+构造函数的 `steps` 参数覆盖当前实例的 `PROP_STEPS`；`COMPONENT_VARIANT="full"` 启用全部分支。
 
-## What's intentionally not included / 有意未编造的内容
+## Files / 文件
 
-- BRPA-specific publication metadata, DOI, claimed performance, and official BibTeX.
-- YOLO/Ultralytics integration patches, original complete network YAML, and training or validation scripts.
-- Dataset distribution and download links, pretrained weights, benchmark recordings.
-- License text or author declarations not provided by the upload.
-
-Add these resources only after obtaining their original, authorized and verified versions.
+- [English method description](METHOD.md)
+- [中文原理与参数说明](METHOD_zh-CN.md)
+- [Forward/backward example / 前向与反向示例](../examples/basic_usage.py)
+- [Feature-block integration / 特征块集成](../examples/integration_example.py)
+- [Module tests / 模块测试](../tests/test_brpa.py)
+- [Project resources / 项目资源](GITHUB_PUBLISH_zh-CN.md)
