@@ -152,3 +152,22 @@ This project is licensed under the MIT License.
 [Source code](BRPA.py) · [Method](docs/METHOD.md) · [中文版](README_zh-CN.md) · [Publishing guide](docs/GITHUB_PUBLISH_zh-CN.md)
 
 </div>
+
+
+## Dataset access
+
+The project dataset can be obtained from this external download page:
+
+- [Dataset download on CSDN](https://download.csdn.net/download/FL1623863129/89648907)
+
+Please follow the access conditions and usage terms shown by the dataset provider.
+
+## Android engineering application
+
+[Download BRPA Engineering v1.1.0 APK](https://github.com/xieweihao1/BRPA-Attention/releases/download/android-v1.1.0/BRPA-Engineering.apk) · [Release notes](https://github.com/xieweihao1/BRPA-Attention/releases/tag/android-v1.1.0)
+
+The Android deployment app supports offline BRPA detection, live front/rear camera inference, image detection, video-frame extraction, inspection-log search, snapshot saving and local CSV/JSON/ZIP export. The interface supports Chinese, English and Arabic (RTL).
+
+Requires **Android 7.0+ and arm64-v8a**. Allow camera access for live detection. Enter a task/asset ID, open **Live detection**, then tap **Start**; use **Save current frame** to add a record. The camera stops when the app enters the background.
+
+The APK uses a development signing key for local engineering deployment and demonstration. SHA-256: `468420b002ea433e1c77dcb7476ebc58a0007c5b71ff21698a6effc98830314a`.
